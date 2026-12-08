@@ -1,0 +1,394 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-grotesk);
+  --font-mono: var(--font-jetbrains);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* Madison brand palette */
+  --color-wine: #642444;
+  --color-wine-bright: #a2496c;
+  --color-wine-glow: var(--wine-glow);
+  --color-plum: #44142c;
+  --color-plum-deep: #2e0d1e;
+  --color-mist: #e4e4ec;
+  /* Theme-aware hairlines & surfaces (dark: white-alpha · light: wine-alpha) */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-surface-faint: var(--surface-faint);
+  --color-surface-strong: var(--surface-strong);
+  /* Hero / visualizer theme-aware tones */
+  --color-hero-from: var(--hero-from);
+  --color-viz-card-to: var(--viz-card-to);
+  /* Visualizer component tones */
+  --color-viz-stack: var(--viz-stack);
+  --color-viz-api: var(--viz-api);
+  --color-viz-micro: var(--viz-micro);
+  --color-viz-task: var(--viz-task);
+  --color-viz-loop: var(--viz-loop);
+  /* Code panel tones */
+  --color-code-bg: var(--code-bg);
+  --color-code-text: var(--code-text);
+  --color-code-line: var(--code-line);
+  --color-code-active: var(--code-active);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* ------------------------------------------------------------------ */
+  /* Madison — dark, premium and confident.                              */
+  /* Black #0C0C14 base · Plum #44142C depth · Wine #642444 accent       */
+  /* Mist #E4E4EC surface · White #FFFFFF text + light                   */
+  /* ------------------------------------------------------------------ */
+  --background: #0c0c14;
+  --foreground: #ffffff;
+  --card: #15101c;
+  --card-foreground: #ffffff;
+  --popover: #151019;
+  --popover-foreground: #ffffff;
+  --primary: #642444;
+  --primary-foreground: #ffffff;
+  --secondary: #44142c;
+  --secondary-foreground: #f2d7e6;
+  --muted: #191320;
+  --muted-foreground: #b7b2c3;
+  --accent: #221319;
+  --accent-foreground: #f2d7e6;
+  --destructive: #e11d48;
+  --border: #2a2130;
+  --input: #2a2130;
+  --ring: #a2496c;
+
+  /* Theme-aware hairlines & surfaces (white-alpha over dark) */
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-faint: rgba(255, 255, 255, 0.03);
+  --surface-strong: rgba(255, 255, 255, 0.06);
+
+  /* Theme-aware accents */
+  --wine-glow: #d483ab;
+  --hero-from: #2e0d1e;
+  --viz-card-to: #110c18;
+  --viz-shadow: rgba(100, 36, 68, 0.6);
+  --dot-color: rgba(212, 131, 171, 0.16);
+  --scene-halo: #14101b;
+  --ring-track: rgba(228, 228, 236, 0.12);
+  --sb-thumb: rgba(228, 228, 236, 0.16);
+  --sb-thumb-hover: rgba(228, 228, 236, 0.28);
+  --lift-border: #6b3a55;
+
+  /* Visualizer tones */
+  --viz-stack: #c36a92;
+  --viz-api: #e3a355;
+  --viz-micro: #a98fdc;
+  --viz-task: #55c1b4;
+  --viz-loop: #d483ab;
+
+  /* Dark code panel */
+  --code-bg: #100d16;
+  --code-text: #ece9f1;
+  --code-line: rgba(255, 255, 255, 0.045);
+  --code-active: rgba(100, 36, 68, 0.5);
+
+  /* Playground editor window — theme-aware. The topic visualizer code
+     panel stays dark by design, but the PLAYGROUND editor (where users
+     type) follows the site theme so code + caret stay readable in both. */
+  --pg-code-bg: #100d16;
+  --pg-code-chrome: rgba(255, 255, 255, 0.04);
+  --pg-code-chrome-border: rgba(255, 255, 255, 0.1);
+  --pg-code-chrome-text: rgba(255, 255, 255, 0.55);
+  --pg-code-caret: #f096bd;
+  --pg-code-selection: rgba(162, 73, 108, 0.35);
+  --pg-code-gutter: rgba(255, 255, 255, 0.4);
+  --pg-code-tint: rgba(162, 73, 108, 0.14);
+
+  --sidebar: #0a0911;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #642444;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #221319;
+  --sidebar-accent-foreground: #f2d7e6;
+  --sidebar-border: #241c2c;
+  --sidebar-ring: #a2496c;
+}
+
+/* ------------------------------------------------------------------ */
+/* LIGHT — "Madison Day". Same wine soul, daylight surfaces.           */
+/* Blush-white #FAF7F9 base · white cards · deep plum text #251521     */
+/* ------------------------------------------------------------------ */
+html.light {
+  --background: #faf7f9;
+  --foreground: #251521;
+  --card: #ffffff;
+  --card-foreground: #251521;
+  --popover: #ffffff;
+  --popover-foreground: #251521;
+  --primary: #642444;
+  --primary-foreground: #ffffff;
+  --secondary: #f3e2ec;
+  --secondary-foreground: #642444;
+  --muted: #f1ebf3;
+  --muted-foreground: #6d6478;
+  --accent: #f7e7f0;
+  --accent-foreground: #642444;
+  --destructive: #dc2648;
+  --border: #e6dce5;
+  --input: #e6dce5;
+  --ring: #a2496c;
+
+  /* Hairlines & surfaces (wine-alpha over light) */
+  --line: rgba(68, 20, 44, 0.1);
+  --line-strong: rgba(68, 20, 44, 0.17);
+  --surface: rgba(100, 36, 68, 0.05);
+  --surface-faint: rgba(100, 36, 68, 0.03);
+  --surface-strong: rgba(100, 36, 68, 0.08);
+
+  /* Accents — deeper wine-glow so text stays readable on white */
+  --wine-glow: #b3476f;
+  --hero-from: #f3e5ee;
+  --viz-card-to: #f0e5ed;
+  --viz-shadow: rgba(100, 36, 68, 0.22);
+  --dot-color: rgba(100, 36, 68, 0.13);
+  --scene-halo: #f7f0f4;
+  --ring-track: rgba(68, 20, 44, 0.14);
+  --sb-thumb: rgba(68, 20, 44, 0.18);
+  --sb-thumb-hover: rgba(68, 20, 44, 0.3);
+  --lift-border: #cf9ab4;
+
+  /* Visualizer accents — deepened so icons stay readable on daylight cards.
+     (The code panel itself stays dark in both themes.) */
+  --viz-stack: #a2496c;
+  --viz-api: #b45309;
+  --viz-micro: #6d28d9;
+  --viz-task: #0f766e;
+  --viz-loop: #b3476f;
+
+  /* Playground editor window — daylight version. Real white editor so the
+     light palette (dark text) has contrast and the caret is visible. */
+  --pg-code-bg: #ffffff;
+  --pg-code-chrome: #f7eef3;
+  --pg-code-chrome-border: #e9dce6;
+  --pg-code-chrome-text: #8a7a85;
+  --pg-code-caret: #a2496c;
+  --pg-code-selection: rgba(164, 36, 84, 0.15);
+  --pg-code-gutter: rgba(37, 21, 33, 0.4);
+  --pg-code-tint: rgba(164, 36, 84, 0.05);
+
+  --sidebar: #f3eef2;
+  --sidebar-foreground: #251521;
+  --sidebar-primary: #642444;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f7e7f0;
+  --sidebar-accent-foreground: #642444;
+  --sidebar-border: #e4dbe3;
+  --sidebar-ring: #a2496c;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Code panel styling ---------- */
+.code-panel {
+  background:
+    radial-gradient(1200px 500px at 20% -10%, rgba(162, 73, 108, 0.14), transparent 60%),
+    var(--code-bg);
+}
+
+/* Playground editor window — follows the site theme (night editor in dark
+   mode, daylight editor in light mode) so typed code and the caret are
+   always visible. */
+.pg-editor-shell {
+  background:
+    radial-gradient(900px 380px at 20% -10%, var(--pg-code-tint), transparent 60%),
+    var(--pg-code-bg);
+}
+
+.code-token-keyword { color: #f096bd; font-weight: 500; }
+.code-token-string { color: #9fd8c0; }
+.code-token-number { color: #ecb879; }
+.code-token-function { color: #c3a4ee; }
+.code-token-comment { color: #736c85; font-style: italic; }
+.code-token-operator { color: #cfc7dc; }
+.code-token-punct { color: #aba2bb; }
+.code-token-default { color: #ece9f1; }
+
+/* ---------- Mistake-card code tokens ---------- */
+/* Mistake cards show code on pale red/green tints in light mode, where the
+   dark-panel pastel palette washes out. Scope deep daylight colors to
+   .mistake-code — the main visualizer code panel stays dark in both themes. */
+html.light .mistake-code .code-token-keyword { color: #a81d5c; font-weight: 600; }
+html.light .mistake-code .code-token-string { color: #0f766e; }
+html.light .mistake-code .code-token-number { color: #b45309; }
+html.light .mistake-code .code-token-function { color: #6d28d9; }
+html.light .mistake-code .code-token-comment { color: #6f6480; font-style: italic; }
+html.light .mistake-code .code-token-operator { color: #3f3348; }
+html.light .mistake-code .code-token-punct { color: #5d5266; }
+html.light .mistake-code .code-token-default { color: #2b1e30; }
+
+/* ---------- Panel item entrance ---------- */
+@keyframes boxIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-box-in {
+  animation: boxIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  70% { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-pop-in {
+  animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Event loop pulse ---------- */
+@keyframes loopSpin {
+  to { transform: rotate(360deg); }
+}
+.loop-pulse {
+  animation: loopSpin 1.2s linear infinite;
+}
+@keyframes loopGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 131, 171, 0.45); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 131, 171, 0); }
+}
+.loop-glow {
+  animation: loopGlow 1.2s ease-in-out infinite;
+}
+
+/* ---------- Dashed edge flow ---------- */
+@keyframes dashFlow {
+  to { stroke-dashoffset: -16; }
+}
+.edge-flow {
+  stroke-dasharray: 6 4;
+  animation: dashFlow 0.8s linear infinite;
+}
+
+/* ---------- Scrollbars ---------- */
+/* Global: the browser page scrollbar AND every scrollable element get the
+   Madison wine-tinted bar. Theme-aware via --sb-thumb / --sb-thumb-hover.
+   Firefox: scrollbar-color is inherited from html.                     */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb) transparent;
+}
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-hover); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Slim variant for inner panels (sidebar nav, dropdowns, accordions) */
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) transparent; }
+.custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  border-radius: 999px;
+  border: none;
+  background-clip: initial;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); }
+
+/* Dark code panels (both themes) keep a light thumb for contrast */
+.code-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.14) transparent; }
+.code-scrollbar::-webkit-scrollbar { width: 10px; }
+.code-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.code-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+.code-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); background-clip: padding-box; }
+
+/* ---------- Subtle dotted backdrop for hero ---------- */
+.dot-grid {
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 30%, transparent 75%);
+}
+
+/* Scene variant: same dots, NO mask — diagram content must stay fully
+   visible edge to edge (the hero mask fades the bottom ~25% away). */
+.dot-grid-flat {
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Soft card hover lift ---------- */
+.lift-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.lift-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px -18px rgba(212, 131, 171, 0.35);
+  border-color: var(--lift-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-box-in, .animate-pop-in, .loop-pulse, .loop-glow, .edge-flow {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
