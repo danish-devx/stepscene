@@ -1,13 +1,13 @@
 # StepScene
 
+[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fstepscene-bjzp.vercel.app%2F&label=Live%20site)](https://stepscene-bjzp.vercel.app/)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06b6d4?logo=tailwindcss)
+
 **See JavaScript actually run — line by line.**
 
 StepScene is an interactive JavaScript-internals learning platform. Instead of reading walls of text, you press play and *watch* the call stack, memory, queues and the event loop move on every single line of code — with a teacher-style narration, in English and Roman Urdu.
-
-<!-- -------------------------------------------------------------- -->
-<!-- LIVE LINK — paste your deployed URL here:                       -->
-<!-- Live: https://your-deployment-url.com                           -->
-<!-- -------------------------------------------------------------- -->
 
 ## What is StepScene?
 
@@ -162,35 +162,12 @@ this Keyword · Scope Chain · Modules & Imports · Async/Await
 **Advanced** — Prototypal Inheritance · Generators & Iterators · Heap & Stack ·
 Garbage Collection
 
-## Deploy (GitHub + Vercel)
-
-1. **Push to GitHub**
-
-   ```bash
-   git init
-   git add .
-   git commit -m "StepScene initial commit"
-   git branch -M main
-   git remote add origin https://github.com/your-username/stepscene.git
-   git push -u origin main
-   ```
-
-2. **Import on Vercel** — [vercel.com](https://vercel.com) → *Add New Project* → import the
-   repo. Vercel auto-detects Next.js; no build settings needed (`npm run build` / `next start`).
-
-3. **Environment variables (optional)** — once you have a final domain, set
-   `NEXT_PUBLIC_SITE_URL` so `sitemap.xml`, `robots.txt` and OpenGraph URLs use it.
-   Without it, Vercel's auto-detected production URL is used automatically.
-
-4. Every push to `main` redeploys automatically.
-
 ## Author
 
 **M Danish**
 
-- GitHub: <!-- TODO: replace with your real GitHub profile URL --> `https://github.com/your-username`
+- GitHub: [danish-devx](https://github.com/danish-devx)
 
 ## Live link
 
-<!-- TODO: paste your deployed site URL here -->
-**Live site:** _coming soon — deployment URL goes here_
+**Live site:** [StepScene](https://stepscene-bjzp.vercel.app/)
